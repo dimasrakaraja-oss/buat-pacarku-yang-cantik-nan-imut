@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Bucin untuk Kamelia</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            padding: 30px;
+            background-color: #ffe6f0;
+            color: #4a2c2a;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        .container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        .pink {
+            background-color: #ff8fab;
+            color: white;
+        }
+        .red {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        /* Hati animasi */
+        .heart {
+            position: fixed;
+            color: red;
+            font-size: 20px;
+            animation: floatUp 4s linear forwards;
+            pointer-events: none;
+            z-index: 999;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Suara efek -->
+<audio id="popSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_92b5b31738.mp3?filename=pop-94319.mp3" preload="auto"></audio>
+<audio id="blingSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0f5b02b5b0.mp3?filename=correct-2-46134.mp3" preload="auto"></audio>
+
+<!-- Musik romantis -->
+<audio id="romanticMusic" src="https://cdn.pixabay.com/download/audio/2023/02/28/audio_04a7e1f0b4.mp3?filename=romantic-piano-143129.mp3" loop preload="auto"></audio>
+
+<div class="container show" id="page1">
+    <h2>Kamelia, kamu sayang aku nggak?</h2>
+    <button class="pink" onclick="playPop(); goToPage(2)">Sayang</button>
+    <button class="red" onclick="playPop(); goToPage(2)">Sayang bangetttttt ❤️</button>
+</div>
+
+<div class="container" id="page2" style="display:none;">
+    <h2>Kalau gitu, aku suka bakso atau mie ayam?</h2>
+    <button class="pink" onclick="playPop(); wrongAnswer()">Bakso</button>
+    <button class="red" onclick="playBling(); correctAnswer()">Mie Ayam</button>
+</div>
+
+<div class="container" id="page3" style="display:none;">
+    <h2>Selamat! 🎉</h2>
+    <p>Kamu benar! Hadiah sebesar <b>Rp 5.000.000</b> untukmu ❤️</p>
+    <button class="pink" onclick="playPop(); goToPage(4)">Lanjut</button>
+</div>
+
+<div class="container" id="page4" style="display:none;">
+    <h2>Untuk Kamelia</h2>
+    <p>
+        Maafkan aku jika langkahku terkadang tertatih,  
+        jika suaraku kadang sunyi,  
+        dan tatapku seolah tak peduli.  
+        Padahal di dadaku, namamu bersemayam seperti doa  
+        yang tak pernah lupa kusebut.  
+        Aku mencintaimu bukan dengan riuh,  
+        tapi dengan tenang yang mengakar—  
+        seperti langit yang selalu memeluk bumi  
+        meski tak selalu terlihat oleh mata.  
+    </p>
+    <p>— Farel</p>
+</div>
+
+<script>
+    function goToPage(pageNumber) {
+        document.querySelectorAll('.container').forEach(div => {
+            div.style.display = 'none';
+            div.classList.remove('show');
+        });
+        const nextPage = document.getElementById('page' + pageNumber);
+        nextPage.style.display = 'block';
+        setTimeout(() => {
+            nextPage.classList.add('show');
+        }, 50);
+        spawnHearts();
+
+        // Mainkan musik romantis di halaman terakhir
+        if (pageNumber === 4) {
+            document.getElementById('romanticMusic').play();
+        }
+    }
+
+    function wrongAnswer() {
+        alert("Yah salah 😅 Coba lagi yaa, pilih yang bener dong!");
+        spawnHearts();
+    }
+
+    function correctAnswer() {
+        goToPage(3);
+    }
+
+    function spawnHearts() {
+        for (let i = 0; i < 8; i++) {
+            let heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+    }
+
+    function playPop() {
+        document.getElementById('popSound').currentTime = 0;
+        document.getElementById('popSound').play();
+    }
+
+    function playBling() {
+        document.getElementById('blingSound').currentTime = 0;
+        document.getElementById('blingSound').play();
+    }
+</script>
+
+</body>
+</html>
